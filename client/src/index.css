@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom responsive utilities */
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Mobile-first touch targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Responsive text scaling */
+  .text-responsive {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+  
+  /* Responsive spacing */
+  .spacing-responsive {
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Modern shadows */
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .shadow-float {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  }
+}
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(222 47% 11%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(222 47% 11%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(222 47% 11%);
+  
+  /* OPUS Brand Colors - Azul Corporativo */
+  --primary: hsl(223 47% 23%);
+  --primary-foreground: hsl(0 0% 100%);
+  
+  /* Secondary - Azul mais claro */
+  --secondary: hsl(217 91% 60%);
+  --secondary-foreground: hsl(0 0% 100%);
+  
+  /* Muted - Cinza suave */
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215 16% 47%);
+  
+  /* Accent - Azul claro OPUS */
+  --accent: hsl(199 89% 48%);
+  --accent-foreground: hsl(0 0% 100%);
+  
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  
+  --border: hsl(214 32% 91%);
+  --input: hsl(214 32% 91%);
+  --ring: hsl(223 47% 23%);
+  
+  /* Chart colors - tons de azul OPUS */
+  --chart-1: hsl(223 47% 23%);
+  --chart-2: hsl(217 91% 60%);
+  --chart-3: hsl(199 89% 48%);
+  --chart-4: hsl(43 96% 56%);
+  --chart-5: hsl(142 76% 36%);
+  
+  /* Sidebar colors - OPUS */
+  --sidebar: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(222 47% 11%);
+  --sidebar-primary: hsl(223 47% 23%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(210 40% 96%);
+  --sidebar-accent-foreground: hsl(222 47% 11%);
+  --sidebar-border: hsl(214 32% 91%);
+  --sidebar-ring: hsl(223 47% 23%);
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(222 47% 11%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(222 47% 15%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(222 47% 15%);
+  --popover-foreground: hsl(210 40% 98%);
+  
+  --primary: hsl(223 47% 23%);
+  --primary-foreground: hsl(0 0% 100%);
+  
+  --secondary: hsl(217 91% 60%);
+  --secondary-foreground: hsl(0 0% 100%);
+  
+  --muted: hsl(217 33% 17%);
+  --muted-foreground: hsl(215 20% 65%);
+  
+  --accent: hsl(199 89% 48%);
+  --accent-foreground: hsl(0 0% 100%);
+  
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  
+  --border: hsl(217 33% 17%);
+  --input: hsl(217 33% 17%);
+  --ring: hsl(223 47% 23%);
+  
+  --chart-1: hsl(223 47% 23%);
+  --chart-2: hsl(217 91% 60%);
+  --chart-3: hsl(199 89% 48%);
+  --chart-4: hsl(43 96% 56%);
+  --chart-5: hsl(142 76% 36%);
+  
+  --sidebar: hsl(222 47% 15%);
+  --sidebar-foreground: hsl(210 40% 98%);
+  --sidebar-primary: hsl(223 47% 23%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(217 33% 17%);
+  --sidebar-accent-foreground: hsl(210 40% 98%);
+  --sidebar-border: hsl(217 33% 17%);
+  --sidebar-ring: hsl(223 47% 23%);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Modern focus styles */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
